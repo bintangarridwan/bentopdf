@@ -26,10 +26,7 @@ let converterInstance: LibreOfficeConverter | null = null;
 const GZIP_MAGIC_FIRST = 0x1f;
 const GZIP_MAGIC_SECOND = 0x8b;
 
-async function fetchAsDecompressedUrl(
-  url: string,
-  mimeType: string
-): Promise<string> {
+async function fetchBlob(url: string): Promise<Blob> {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(
@@ -39,8 +36,31 @@ async function fetchAsDecompressedUrl(
       })
     );
   }
+  return response.blob();
+}
 
-  let blob = await response.blob();
+// Hosts with a per-file size cap (Cloudflare Pages: 25 MiB) get split assets
+// from scripts/split-large-assets.mjs: <url>.parts.json lists the chunks.
+async function fetchPartsManifest(url: string): Promise<string[] | null> {
+  try {
+    const res = await fetch(`${url}.parts.json`);
+    if (!res.ok) return null;
+    const parts = await res.json();
+    return Array.isArray(parts) ? parts : null;
+  } catch {
+    return null; // missing manifest, or SPA fallback returned HTML
+  }
+}
+
+async function fetchAsDecompressedUrl(
+  url: string,
+  mimeType: string
+): Promise<string> {
+  const parts = await fetchPartsManifest(url);
+  const dir = url.slice(0, url.lastIndexOf('/') + 1);
+  let blob = parts
+    ? new Blob(await Promise.all(parts.map((p) => fetchBlob(dir + p))))
+    : await fetchBlob(url);
   const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
   if (head[0] === GZIP_MAGIC_FIRST && head[1] === GZIP_MAGIC_SECOND) {
     const decompressed = blob
