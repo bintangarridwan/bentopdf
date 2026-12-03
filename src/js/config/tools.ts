@@ -4,6 +4,13 @@ const baseCategories = [
     name: 'Popular Tools',
     tools: [
       {
+        href: import.meta.env.BASE_URL + 'edit-pdf.html',
+        name: 'PDF Editor',
+        icon: 'ph-pencil-simple',
+        subtitle:
+          'Annotate, highlight, redact, comment, add shapes/images, search, and view PDFs.',
+      },
+      {
         href: import.meta.env.BASE_URL + 'edit-pdf-text.html',
         name: 'Edit PDF Text',
         icon: 'ph-cursor-text',
@@ -11,18 +18,22 @@ const baseCategories = [
           'Click any paragraph and edit it in place with live reflow, fonts, and styling.',
       },
       {
-        href: import.meta.env.BASE_URL + 'pdf-workflow.html',
-        name: 'PDF Workflow Builder',
-        icon: 'ph-tree-structure',
-        subtitle:
-          'Build custom PDF processing pipelines with a visual node editor.',
+        href: import.meta.env.BASE_URL + 'page-numbers.html',
+        name: 'Page Numbers',
+        icon: 'ph-list-numbers',
+        subtitle: 'Insert page numbers into your document.',
       },
       {
-        href: import.meta.env.BASE_URL + 'pdf-multi-tool.html',
-        name: 'PDF Multi Tool',
-        icon: 'ph-pencil-ruler',
-        subtitle:
-          'Merge, Split, Organize, Delete, Rotate, Add Blank Pages, Extract and Duplicate in a unified interface.',
+        href: import.meta.env.BASE_URL + 'add-watermark.html',
+        name: 'Add Watermark',
+        icon: 'ph-drop',
+        subtitle: 'Stamp text or an image over your PDF pages.',
+      },
+      {
+        href: import.meta.env.BASE_URL + 'sign-pdf.html',
+        name: 'Sign PDF',
+        icon: 'ph-pen-nib',
+        subtitle: 'Draw, type, or upload your signature.',
       },
       {
         href: import.meta.env.BASE_URL + 'merge-pdf.html',
@@ -37,53 +48,22 @@ const baseCategories = [
         subtitle: 'Extract a range of pages into a new PDF.',
       },
       {
-        href: import.meta.env.BASE_URL + 'compress-pdf.html',
-        name: 'Compress PDF',
-        icon: 'ph-lightning',
-        subtitle: 'Reduce the file size of your PDF.',
-      },
-      {
-        href: import.meta.env.BASE_URL + 'edit-pdf.html',
-        name: 'PDF Editor',
-        icon: 'ph-pencil-simple',
-        subtitle:
-          'Annotate, highlight, redact, comment, add shapes/images, search, and view PDFs.',
-      },
-      {
-        href: import.meta.env.BASE_URL + 'jpg-to-pdf.html',
-        name: 'JPG to PDF',
-        icon: 'ph-file-jpg',
-        subtitle: 'Create a PDF from one or more JPG images.',
-      },
-      {
-        href: import.meta.env.BASE_URL + 'sign-pdf.html',
-        name: 'Sign PDF',
-        icon: 'ph-pen-nib',
-        subtitle: 'Draw, type, or upload your signature.',
-      },
-      {
-        href: import.meta.env.BASE_URL + 'crop-pdf.html',
-        name: 'Crop PDF',
-        icon: 'ph-crop',
-        subtitle: 'Trim the margins of every page in your PDF.',
-      },
-      {
         href: import.meta.env.BASE_URL + 'extract-pages.html',
         name: 'Extract Pages',
         icon: 'ph-squares-four',
         subtitle: 'Save a selection of pages as new files.',
       },
       {
-        href: import.meta.env.BASE_URL + 'organize-pdf.html',
-        name: 'Duplicate & Organize',
-        icon: 'ph-files',
-        subtitle: 'Duplicate, reorder, and delete pages.',
+        href: import.meta.env.BASE_URL + 'compress-pdf.html',
+        name: 'Compress PDF',
+        icon: 'ph-lightning',
+        subtitle: 'Reduce the file size of your PDF.',
       },
       {
-        href: import.meta.env.BASE_URL + 'delete-pages.html',
-        name: 'Delete Pages',
-        icon: 'ph-trash',
-        subtitle: 'Remove specific pages from your document.',
+        href: import.meta.env.BASE_URL + 'protect-pdf.html',
+        name: 'Protect PDF',
+        icon: 'ph-lock',
+        subtitle: 'Password protect a PDF with strong AES encryption.',
       },
     ],
   },
