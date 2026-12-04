@@ -30,6 +30,24 @@ export interface PyMuPDFInterface {
   ): Promise<Blob>;
 }
 
+// pdf2docx gives table cells a white fill that hides images placed behind
+// text (e.g. letterhead logos). White on a white page draws nothing, so drop it.
+async function stripWhiteCellShading(docx: Blob): Promise<Blob> {
+  const JSZip = (await import('jszip')).default;
+  const zip = await JSZip.loadAsync(docx);
+  const doc = zip.file('word/document.xml');
+  if (!doc) return docx;
+  const xml = await doc.async('string');
+  const cleaned = xml.replace(/<w:shd w:fill="ffffff"\/>/gi, '');
+  if (cleaned === xml) return docx;
+  zip.file('word/document.xml', cleaned);
+  return zip.generateAsync({
+    type: 'blob',
+    mimeType:
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  });
+}
+
 export async function loadPyMuPDF(): Promise<PyMuPDFInstance> {
   if (cachedPyMuPDF) {
     return cachedPyMuPDF;
@@ -70,11 +88,16 @@ export async function loadPyMuPDF(): Promise<PyMuPDFInstance> {
         );
       }
 
-      cachedPyMuPDF = new module.PyMuPDF({
+      const instance: PyMuPDFInstance = new module.PyMuPDF({
         assetPath: `${normalizedPymupdf}assets/`,
       });
 
-      await cachedPyMuPDF.load();
+      await instance.load();
+
+      const pdfToDocx = instance.pdfToDocx.bind(instance);
+      instance.pdfToDocx = async (file) =>
+        stripWhiteCellShading(await pdfToDocx(file));
+      cachedPyMuPDF = instance;
 
       console.log('[PyMuPDF Loader] Successfully loaded from CDN');
       return cachedPyMuPDF;
